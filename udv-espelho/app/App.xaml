@@ -1,0 +1,58 @@
+<Application x:Class="Janela.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Application.Resources>
+    <FontFamily x:Key="Fonte">pack://application:,,,/Fontes/#Montserrat</FontFamily>
+    <SolidColorBrush x:Key="Roxo" Color="#6658E8"/>
+    <SolidColorBrush x:Key="RoxoEscuro" Color="#5143CC"/>
+    <SolidColorBrush x:Key="Escuro" Color="#171717"/>
+    <LinearGradientBrush x:Key="Fundo" StartPoint="0,0" EndPoint="0,1">
+      <GradientStop Color="White" Offset="0"/><GradientStop Color="#A4A4A4" Offset="1"/>
+    </LinearGradientBrush>
+
+    <!-- Rótulos do desenho: Montserrat ExtraBold Italic -->
+    <LinearGradientBrush x:Key="Verde" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#39E867" Offset=".02"/><GradientStop Color="#20823A" Offset="1"/></LinearGradientBrush>
+
+    <Style x:Key="Titulo" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource Fonte}"/>
+      <Setter Property="FontWeight" Value="ExtraBold"/>
+      <Setter Property="FontStyle" Value="Italic"/>
+      <Setter Property="Foreground" Value="Black"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+
+    <Style x:Key="FocoRoxo">
+      <Setter Property="Control.Template">
+        <Setter.Value><ControlTemplate><Rectangle Margin="-4" RadiusX="12" RadiusY="12" Stroke="#6658E8" StrokeThickness="2" StrokeDashArray="3 2"/></ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+
+    <Style x:Key="BotaoEscuro" TargetType="Button">
+      <Setter Property="FontFamily" Value="{StaticResource Fonte}"/>
+      <Setter Property="FontWeight" Value="ExtraBold"/>
+      <Setter Property="FontStyle" Value="Italic"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="Background" Value="{StaticResource Escuro}"/>
+      <Setter Property="Padding" Value="16,9"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource FocoRoxo}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Background" Value="{StaticResource RoxoEscuro}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".4"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="BotaoRoxo" TargetType="Button" BasedOn="{StaticResource BotaoEscuro}">
+      <Setter Property="Background" Value="{StaticResource Roxo}"/>
+    </Style>
+  </Application.Resources>
+</Application>

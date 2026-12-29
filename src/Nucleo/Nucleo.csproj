@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
+    <PackageReference Include="Netimobiledevice" Version="[2.5.2]" />
+    <!-- Vem junto com a Netimobiledevice, só serve para o túnel de rede dela, que não usamos, e não declara licença. -->
+    <PackageReference Include="Unofficial.WinTun" Version="0.14.1.3" ExcludeAssets="all" PrivateAssets="none" />
+  </ItemGroup>
+
+</Project>

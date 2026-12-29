@@ -1,0 +1,18 @@
+ULTIMATE DUMP VIDEOS FOR IOS 2000 (UDV 2000)
+Copyright (c) 2026 Linomon
+Programa livre, sob a GNU GPL versão 3, sem garantia de nenhum tipo.
+Código-fonte e licença: https://github.com/linomon98/udv-2000
+Projeto independente, sem vínculo com a Apple ou com a Blackmagic Design.
+
+O espelhamento de tela é feito por outro programa, o UDV Espelho, também sob a GPL versão 3.
+Ele fica na pasta Espelhamento, com a licença (LICENSE.txt) e o código-fonte (codigo-fonte.zip).
+
+O UDV 2000 usa os componentes abaixo. Os textos das licenças estão em seguida.
+- Netimobiledevice, copyright (c) 2023 artehe. Licença MIT.
+- Microsoft.Data.Sqlite, Microsoft.Extensions e System.Reactive, copyright (c) .NET Foundation and Contributors. Licença MIT.
+- .NET, copyright (c) Microsoft Corporation: veja os textos "dotnet" abaixo.
+- Zeroconf, copyright (c) Claire Novotny 2016-2024. Licença MIT, a mesma do texto da Netimobiledevice.
+- SQLitePCLRaw, copyright 2014-2025 SourceGear, LLC. Licença Apache 2.0.
+- SQLite: veja o texto abaixo.
+- Letras Montserrat, copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat).
+  Licença SIL Open Font License 1.1: https://openfontlicense.org

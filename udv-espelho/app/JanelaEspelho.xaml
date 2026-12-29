@@ -1,0 +1,47 @@
+<Window x:Class="Janela.JanelaEspelho"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Janela"
+        Title="{l:T 'Espelhar tela | Ultimate Dump Videos for iOS 2000', 'Mirror screen | Ultimate Dump Videos for iOS 2000'}" Width="440" Height="960" MinWidth="400" MinHeight="420"
+        Background="{StaticResource Fundo}" FontFamily="{StaticResource Fonte}" FontSize="14" UseLayoutRounding="True" KeyDown="Tecla" Closing="AoFechar">
+  <DockPanel>
+    <Grid x:Name="Topo" DockPanel.Dock="Top" Margin="18,12,18,12">
+      <Image Source="Imagens/logo.png" Height="50" HorizontalAlignment="Left" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="Ultimate Dump Videos for iOS 2000"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Image Source="Imagens/airplay.png" Height="30" RenderOptions.BitmapScalingMode="HighQuality"/>
+        <StackPanel Margin="7,0,0,0" VerticalAlignment="Center">
+          <TextBlock Style="{StaticResource Titulo}" FontSize="11" Text="{l:T 'ESPELHAR', 'MIRROR'}"/>
+          <TextBlock Style="{StaticResource Titulo}" FontSize="22" LineHeight="21" LineStackingStrategy="BlockLineHeight" Text="{l:T 'TELA', 'SCREEN'}"/>
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+    <DockPanel x:Name="Rodape" DockPanel.Dock="Bottom" Margin="18,12,18,14">
+      <Button DockPanel.Dock="Right" Style="{StaticResource BotaoEscuro}" Content="{l:T 'TELA CHEIA', 'FULL SCREEN'}" Margin="8,0,0,0" Click="TelaCheia" ToolTip="{l:T 'F11 entra e sai', 'F11 turns it on and off'}"/>
+      <Button DockPanel.Dock="Right" Style="{StaticResource BotaoEscuro}" Content="{l:T 'GIRAR', 'ROTATE'}" Margin="8,0,0,0" Click="Girar"/>
+      <Border Background="{StaticResource Roxo}" CornerRadius="9" Padding="12,0" HorizontalAlignment="Left">
+        <TextBlock x:Name="TxtEstado" Foreground="White" FontSize="13" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{l:T 'AGUARDANDO', 'WAITING'}"/>
+      </Border>
+    </DockPanel>
+    <Border x:Name="Moldura" Margin="16,0" Padding="10" CornerRadius="24" Background="#0C0C0E">
+      <Grid>
+        <Image x:Name="Tela" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="{l:T 'Tela do iPhone', 'iPhone screen'}">
+          <Image.LayoutTransform><RotateTransform x:Name="Giro"/></Image.LayoutTransform>
+        </Image>
+        <ScrollViewer x:Name="Aviso" VerticalScrollBarVisibility="Auto" Focusable="False"><StackPanel VerticalAlignment="Center" Margin="20">
+          <Image Source="Imagens/airplay.png" Height="64" Margin="0,0,0,20" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <TextBlock x:Name="TxtAviso" Foreground="White" FontSize="15" LineHeight="23" TextWrapping="Wrap" TextAlignment="Center" Text="{l:T 'Preparando…', 'Getting ready…'}"/>
+          <Button x:Name="BtnDeNovo" Style="{StaticResource BotaoRoxo}" Content="{l:T 'TENTAR DE NOVO', 'TRY AGAIN'}" Margin="0,20,0,0" HorizontalAlignment="Center" Visibility="Collapsed" Click="DeNovo"/>
+          <StackPanel x:Name="PainelRede" Margin="0,26,0,0" Visibility="Collapsed">
+            <TextBlock x:Name="TxtRede" Foreground="#FFD479" FontSize="14" LineHeight="21" TextWrapping="Wrap" TextAlignment="Center"
+                       Text="{l:T 'Falta uma permissão: o firewall do Windows está barrando o iPhone. O botão libera só este programa, e só para aparelhos da sua rede.', 'One permission is missing: Windows Firewall is blocking the iPhone. This button allows only this program, and only for devices on your network.'}"/>
+            <Button x:Name="BtnRede" Style="{StaticResource BotaoRoxo}" Content="{l:T 'PERMITIR CONEXÃO DO IPHONE', 'ALLOW IPHONE CONNECTION'}" Margin="0,16,0,0" HorizontalAlignment="Center" Click="PermitirRede"/>
+          </StackPanel>
+          <TextBlock Foreground="#8E8E96" FontSize="11" TextWrapping="Wrap" TextAlignment="Center" Margin="0,28,0,0">
+            <Run Text="{l:T 'UDV Espelho: programa livre, sem garantia, sob a GPL-3.0.', 'UDV Espelho: free software, no warranty, under the GPL-3.0.'}"/>
+            <Hyperlink Click="VerCodigo" Foreground="#B0A8FF"><Run Text="{l:T 'Licença e código', 'License and source'}"/></Hyperlink>
+          </TextBlock>
+        </StackPanel></ScrollViewer>
+      </Grid>
+    </Border>
+  </DockPanel>
+</Window>

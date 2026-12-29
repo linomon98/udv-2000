@@ -1,0 +1,13 @@
+bin/
+obj/
+__pycache__/
+*.user
+*.log
+# saídas e arquivos só deste computador
+/publicado/
+/saida*/
+/instalador/
+/programa/
+/espelho/
+/figma/
+/venda/

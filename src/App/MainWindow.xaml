@@ -1,0 +1,241 @@
+<Window x:Class="Janela.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="clr-namespace:Janela"
+        Title="Ultimate Dump Videos for iOS 2000" Width="1060" Height="894" MinWidth="800" MinHeight="540" SizeChanged="Encolher"
+        Background="{StaticResource Fundo}" FontFamily="{StaticResource Fonte}" FontSize="13" UseLayoutRounding="True" Closing="AoFechar">
+  <!-- Margens: painel a 34 da borda; à direita, ícones, rolagem e botão de copiar terminam na mesma linha, a 58. -->
+  <Grid>
+    <Grid.LayoutTransform><ScaleTransform x:Name="Escala"/></Grid.LayoutTransform>
+    <Grid.RowDefinitions><RowDefinition Height="176"/><RowDefinition/><RowDefinition Height="106"/></Grid.RowDefinitions>
+
+    <Image Source="Imagens/logo.png" Height="146" Margin="48,16,0,0" HorizontalAlignment="Left" VerticalAlignment="Top"
+           RenderOptions.BitmapScalingMode="HighQuality" AutomationProperties.Name="Ultimate Dump Videos for iOS 2000"/>
+
+    <Border Grid.Row="1" Margin="34,0" CornerRadius="31" Background="White">
+      <Border.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="4" Direction="270" Opacity=".44"/></Border.Effect>
+    </Border>
+
+    <Grid Grid.Row="1" Margin="82,20,58,0">
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+      <StackPanel Margin="0,0,262,0">
+        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left" Height="34">
+          <TextBlock x:Name="TxtAparelho" Style="{StaticResource Titulo}" FontSize="28" Text="{l:T 'PROCURANDO O IPHONE…', 'LOOKING FOR YOUR IPHONE…'}"/>
+        </Viewbox>
+        <TextBlock x:Name="TxtDetalhe" FontStyle="Italic" FontWeight="Medium" Foreground="{StaticResource Roxo}" TextWrapping="Wrap" MaxHeight="34" TextTrimming="CharacterEllipsis"><Run x:Name="RunModelo" FontWeight="Bold" Foreground="Black"/><Run x:Name="RunDetalhe"/></TextBlock>
+      </StackPanel>
+
+      <!-- Atualizar à esquerda; os filtros visíveis e o botão dividem o resto em partes iguais. -->
+      <Grid Grid.Row="1" Margin="0,10,38,12">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Button x:Name="BtnAtualizar" Style="{StaticResource BotaoRedondo}" Margin="0,0,4,0" Click="Atualizar"
+                ToolTip="{l:T 'Atualizar a lista', 'Refresh the list'}" AutomationProperties.Name="{l:T 'Atualizar', 'Refresh'}">
+          <Path Data="M11,2 L11,5.5 L7.5,5.5 M10.6,5.2 A5,5 0 1 0 11,8" Stroke="White" StrokeThickness="3.6" Width="29" Height="29" Stretch="Uniform"/>
+        </Button>
+        <UniformGrid Grid.Column="1" Rows="1">
+        <StackPanel Margin="14,0,0,0" VerticalAlignment="Bottom">
+          <TextBlock Style="{StaticResource Titulo}" FontSize="13" Text="{l:T 'ORDEM', 'SORT'}" HorizontalAlignment="Left" Margin="4,0,0,5"/>
+          <ComboBox x:Name="CbOrdem" Style="{StaticResource Lista}" Width="Auto" Height="30" SelectedIndex="0" SelectionChanged="Filtrar" AutomationProperties.Name="{l:T 'Ordem', 'Sort'}">
+            <ComboBoxItem Content="{l:T 'MAIS RECENTES', 'NEWEST'}"/><ComboBoxItem Content="{l:T 'MAIS ANTIGOS', 'OLDEST'}"/><ComboBoxItem Content="{l:T 'MAIORES', 'LARGEST'}"/><ComboBoxItem Content="{l:T 'MENORES', 'SMALLEST'}"/>
+          </ComboBox>
+        </StackPanel>
+        <StackPanel Margin="14,0,0,0" VerticalAlignment="Bottom">
+          <TextBlock Style="{StaticResource Titulo}" FontSize="13" Text="{l:T 'PERÍODO', 'PERIOD'}" HorizontalAlignment="Left" Margin="4,0,0,5"/>
+          <ComboBox x:Name="CbPeriodo" Style="{StaticResource Lista}" Width="Auto" Height="30" SelectedIndex="0" SelectionChanged="Filtrar" AutomationProperties.Name="{l:T 'Período', 'Period'}">
+            <ComboBoxItem Content="{l:T 'TODOS', 'ALL'}"/><ComboBoxItem Content="{l:T '7 DIAS', '7 DAYS'}"/><ComboBoxItem Content="{l:T '30 DIAS', '30 DAYS'}"/><ComboBoxItem Content="{l:T '1 ANO', '1 YEAR'}"/>
+          </ComboBox>
+        </StackPanel>
+        <StackPanel x:Name="FiltroTipo" Margin="14,0,0,0" VerticalAlignment="Bottom">
+          <TextBlock Style="{StaticResource Titulo}" FontSize="13" Text="{l:T 'TIPO', 'TYPE'}" HorizontalAlignment="Left" Margin="4,0,0,5"/>
+          <ComboBox x:Name="CbTipo" Style="{StaticResource Lista}" Width="Auto" Height="30" SelectedIndex="0" SelectionChanged="Filtrar" AutomationProperties.Name="{l:T 'Tipo', 'Type'}">
+            <ComboBoxItem Content="{l:T 'VÍDEOS', 'VIDEOS'}"/><ComboBoxItem Content="{l:T 'FOTOS', 'PHOTOS'}"/><ComboBoxItem Content="{l:T 'FOTOS E VÍDEOS', 'PHOTOS + VIDEOS'}"/><ComboBoxItem Content="{l:T 'VÍDEOS + LIVE', 'VIDEOS + LIVE'}"/>
+          </ComboBox>
+        </StackPanel>
+        <StackPanel x:Name="FiltroFormato" Margin="14,0,0,0" VerticalAlignment="Bottom" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Titulo}" FontSize="13" Text="{l:T 'FORMATO', 'FORMAT'}" HorizontalAlignment="Left" Margin="4,0,0,5"/>
+          <ComboBox x:Name="CbFormato" Style="{StaticResource Lista}" Width="Auto" Height="30" SelectedIndex="0" SelectionChanged="Filtrar" AutomationProperties.Name="{l:T 'Formato', 'Format'}">
+            <ComboBoxItem Content="{l:T 'TODOS', 'ALL'}"/>
+          </ComboBox>
+        </StackPanel>
+        <StackPanel x:Name="FiltroArquivo" Margin="14,0,0,0" VerticalAlignment="Bottom" Visibility="Collapsed">
+          <TextBlock Style="{StaticResource Titulo}" FontSize="13" Text="{l:T 'ARQUIVO', 'FILE'}" HorizontalAlignment="Left" Margin="4,0,0,5"/>
+          <ComboBox x:Name="CbArquivo" Style="{StaticResource Lista}" Width="Auto" Height="30" SelectedIndex="0" SelectionChanged="MudarArquivo" AutomationProperties.Name="{l:T 'Arquivo', 'File'}"
+                    ToolTip="{l:T 'Clipes mostra um arquivo de cada gravação: o original ou, se ele não estiver mais no iPhone, o proxy. Proxies são as cópias leves que o Blackmagic Camera grava junto.', 'Clips shows one file per recording: the original or, if it is no longer on the iPhone, the proxy. Proxies are the lightweight copies Blackmagic Camera records alongside.'}">
+            <ComboBoxItem Content="{l:T 'CLIPES', 'CLIPS'}"/><ComboBoxItem Content="{l:T 'PROXIES', 'PROXIES'}"/><ComboBoxItem Content="{l:T 'TUDO', 'EVERYTHING'}"/>
+          </ComboBox>
+        </StackPanel>
+        <Button x:Name="BtnSelecionar" VerticalAlignment="Bottom" Margin="14,0,0,0" Style="{StaticResource BotaoEscuro}" FontSize="12" Height="30" Padding="0" Click="SelecionarTodos" Content="{l:T 'SELECIONAR TODOS', 'SELECT ALL'}" IsEnabled="False"/>
+        </UniformGrid>
+      </Grid>
+
+      <ListBox x:Name="Lista" Grid.Row="2" SelectionMode="Multiple" BorderThickness="0" Background="Transparent" Margin="-10,0,0,0"
+               SelectionChanged="SelecaoMudou" AutomationProperties.Name="{l:T 'Itens do iPhone', 'iPhone items'}">
+        <ListBox.Template>
+          <ControlTemplate TargetType="ListBox">
+            <ScrollViewer CanContentScroll="True" Focusable="False" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+              <ScrollViewer.Template>
+                <ControlTemplate TargetType="ScrollViewer">
+                  <Grid>
+                    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="38"/></Grid.ColumnDefinitions>
+                    <ScrollContentPresenter CanContentScroll="True"/>
+                    <Rectangle Height="46" VerticalAlignment="Bottom" IsHitTestVisible="False">
+                      <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00FFFFFF"/><GradientStop Color="White" Offset="1"/></LinearGradientBrush></Rectangle.Fill>
+                    </Rectangle>
+                    <ScrollBar x:Name="PART_VerticalScrollBar" Grid.Column="1" Style="{StaticResource Rolagem}" HorizontalAlignment="Right" Margin="0,0,0,26"
+                               Maximum="{TemplateBinding ScrollableHeight}" ViewportSize="{TemplateBinding ViewportHeight}" Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                               Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                  </Grid>
+                </ControlTemplate>
+              </ScrollViewer.Template>
+              <ItemsPresenter/>
+            </ScrollViewer>
+          </ControlTemplate>
+        </ListBox.Template>
+        <ListBox.ItemsPanel><ItemsPanelTemplate><l:GradePanel LarguraMinima="140" AlturaItem="143"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+        <ListBox.ItemContainerStyle>
+          <Style TargetType="ListBoxItem">
+            <Setter Property="AutomationProperties.Name" Value="{Binding Nome}"/>
+            <Setter Property="ToolTip" Value="{Binding Dica}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource FocoRoxo}"/>
+            <Setter Property="Margin" Value="6,2,6,6"/>
+            <Setter Property="Template">
+              <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                  <Border x:Name="Moldura" CornerRadius="14" Padding="4" Background="Transparent">
+                    <DockPanel LastChildFill="False">
+                      <Grid DockPanel.Dock="Top" Height="80">
+                        <Border x:Name="Base" CornerRadius="11" Background="#E4E4E8">
+                          <Border.Effect><DropShadowEffect BlurRadius="5" ShadowDepth="3" Direction="270" Opacity=".28"/></Border.Effect>
+                        </Border>
+                        <TextBlock Text="{Binding Selo}" FontSize="11" FontWeight="Bold" TextAlignment="Center" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="White"/>
+                        <Border CornerRadius="11"><Border.Background><ImageBrush RenderOptions.BitmapScalingMode="HighQuality" ImageSource="{Binding Miniatura}" Stretch="UniformToFill"/></Border.Background></Border>
+                        <Border x:Name="Marca" CornerRadius="5" Background="#CC171717" Padding="5,1" Margin="6" HorizontalAlignment="Left" VerticalAlignment="Top">
+                          <TextBlock Text="{Binding Marca}" Foreground="White" FontSize="9" FontWeight="Bold"/>
+                        </Border>
+                        <Border x:Name="Formato" CornerRadius="0,0,11,11" Background="#B3171717" Padding="4,2" VerticalAlignment="Bottom">
+                          <TextBlock Text="{Binding Formato}" Foreground="White" FontSize="10" FontWeight="Bold" TextAlignment="Center"/>
+                        </Border>
+                        <Border x:Name="Situacao" CornerRadius="0,0,11,11" Background="#FF20823A" Padding="4,2" VerticalAlignment="Bottom">
+                          <TextBlock Text="{Binding Situacao}" Foreground="White" FontSize="10" FontWeight="Bold" TextAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                        </Border>
+                        <Border x:Name="Contorno" CornerRadius="11" BorderBrush="{StaticResource Roxo}" BorderThickness="3" Visibility="Hidden"/>
+                        <Border x:Name="Certo" Width="22" Height="22" CornerRadius="11" Background="{StaticResource Roxo}" BorderBrush="White" BorderThickness="2" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-6,-6,0" Visibility="Hidden">
+                          <Path Data="M0,4 L3,7 L9,0" Stroke="White" StrokeThickness="2" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                      </Grid>
+                      <TextBlock DockPanel.Dock="Top" Text="{Binding Nome}" FontSize="12" FontWeight="Bold" Foreground="Black" TextAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,7,0,0"/>
+                      <TextBlock DockPanel.Dock="Top" Text="{Binding Data}" FontSize="11" Foreground="#6E6E6E" TextAlignment="Center"/>
+                      <TextBlock DockPanel.Dock="Top" Text="{Binding Resumo}" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Roxo}" TextAlignment="Center"/>
+                    </DockPanel>
+                  </Border>
+                  <ControlTemplate.Triggers>
+                    <DataTrigger Binding="{Binding Marca}" Value=""><Setter TargetName="Marca" Property="Visibility" Value="Collapsed"/></DataTrigger>
+                    <DataTrigger Binding="{Binding Formato}" Value=""><Setter TargetName="Formato" Property="Visibility" Value="Collapsed"/></DataTrigger>
+                    <DataTrigger Binding="{Binding Situacao}" Value=""><Setter TargetName="Situacao" Property="Visibility" Value="Collapsed"/></DataTrigger>
+                    <DataTrigger Binding="{Binding Falhou}" Value="True"><Setter TargetName="Situacao" Property="Background" Value="#FFB3261E"/></DataTrigger>
+                    <DataTrigger Binding="{Binding Video.Origem}" Value="Blackmagic"><Setter TargetName="Base" Property="Background" Value="#2F5FA8"/></DataTrigger>
+                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Moldura" Property="Background" Value="#F0EEFD"/></Trigger>
+                    <Trigger Property="IsSelected" Value="True">
+                      <Setter TargetName="Contorno" Property="Visibility" Value="Visible"/><Setter TargetName="Certo" Property="Visibility" Value="Visible"/>
+                    </Trigger>
+                  </ControlTemplate.Triggers>
+                </ControlTemplate>
+              </Setter.Value>
+            </Setter>
+          </Style>
+        </ListBox.ItemContainerStyle>
+      </ListBox>
+
+      <StackPanel x:Name="Vazio" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="0,0,24,40" Visibility="Collapsed">
+        <TextBlock x:Name="TxtVazio" Style="{StaticResource Titulo}" FontSize="20" HorizontalAlignment="Center"/>
+        <TextBlock x:Name="TxtVazioDetalhe" FontSize="14" LineHeight="24" Foreground="#444" Margin="0,10,0,0" HorizontalAlignment="Center"/>
+      </StackPanel>
+    </Grid>
+
+    <!-- Coluna da direita: passa por cima da borda do painel -->
+    <StackPanel Grid.RowSpan="2" Width="234" Margin="0,16,58,0" HorizontalAlignment="Right" VerticalAlignment="Top">
+      <Button x:Name="BtnEspelhar" Width="188" Height="76" Style="{StaticResource BotaoEscuro}" Click="Espelhar" ToolTip="{l:T 'Mostra no PC a tela do iPhone, inclusive durante a gravação', 'Shows the iPhone screen on this PC, even while recording'}" AutomationProperties.Name="{l:T 'Espelhar tela', 'Mirror screen'}">
+        <Button.Template>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="B" Background="{StaticResource Escuro}" CornerRadius="17" BorderThickness="2" BorderBrush="{StaticResource Escuro}">
+              <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Image Source="Imagens/airplay.png" Height="54" RenderOptions.BitmapScalingMode="HighQuality"/>
+                <StackPanel VerticalAlignment="Center" Margin="7,0,0,0">
+                  <TextBlock Style="{StaticResource Titulo}" Foreground="White" FontSize="13" Text="{l:T 'ESPELHAR', 'MIRROR'}"/>
+                  <TextBlock Style="{StaticResource Titulo}" Foreground="White" FontSize="{l:Medida 29, 22}" LineHeight="{l:Medida 28, 22}" LineStackingStrategy="BlockLineHeight" Text="{l:T 'TELA', 'SCREEN'}"/>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+            <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Roxo}"/></Trigger></ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Button.Template>
+      </Button>
+      <Grid Width="188" Margin="0,12,0,0">
+        <Border CornerRadius="22" Background="White" BorderBrush="#22000000" BorderThickness="1">
+          <Border.Effect><DropShadowEffect BlurRadius="8" ShadowDepth="4" Direction="270" Opacity=".34"/></Border.Effect>
+        </Border>
+        <StackPanel Margin="0,14,0,9">
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+              <RadioButton x:Name="RbFotos" Style="{StaticResource Origem}" IsChecked="True" Checked="Filtrar" ToolTip="{l:T 'App Fotos', 'Photos app'}" AutomationProperties.Name="{l:T 'App Fotos', 'Photos app'}">
+                <RadioButton.Background><ImageBrush ImageSource="Imagens/fotos.png" RenderOptions.BitmapScalingMode="HighQuality"/></RadioButton.Background>
+              </RadioButton>
+              <RadioButton x:Name="RbBlackmagic" Margin="16,0,0,0" Style="{StaticResource Origem}" Checked="Filtrar" ToolTip="Blackmagic Camera" AutomationProperties.Name="Blackmagic Camera">
+                <RadioButton.Background><ImageBrush ImageSource="Imagens/blackmagic.png" RenderOptions.BitmapScalingMode="HighQuality"/></RadioButton.Background>
+              </RadioButton>
+          </StackPanel>
+          <TextBlock Style="{StaticResource Titulo}" FontSize="17" HorizontalAlignment="Center" Margin="0,8,0,0" Text="{l:T 'ORIGEM', 'SOURCE'}"/>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+
+    <Grid Grid.Row="2" Margin="48,0,418,0">
+      <!-- A linha da pasta fica no meio do botão de copiar; o total selecionado aparece embaixo sem empurrar a linha. -->
+      <Grid x:Name="PainelPasta">
+        <Grid VerticalAlignment="Center">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition MaxWidth="460"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <TextBlock Style="{StaticResource Titulo}" FontSize="16" x:Name="TxtDestino" Text="{l:T 'OS VÍDEOS SERÃO COPIADOS PARA:', 'VIDEOS WILL BE COPIED TO:'}" Margin="0,0,10,0"/>
+          <Button Grid.Column="2" HorizontalAlignment="Left" Style="{StaticResource BotaoEscuro}" Width="38" Height="34" Padding="0" Margin="8,0,0,0" Click="AbrirPasta" ToolTip="{l:T 'Abrir esta pasta', 'Open this folder'}" AutomationProperties.Name="{l:T 'Abrir pasta', 'Open folder'}">
+            <Path Data="M0,2 L0,12 L16,12 L16,3.5 L8,3.5 L6.5,1 L1,1 Z" Fill="White" Width="17" Stretch="Uniform"/>
+          </Button>
+          <Button Grid.Column="1" Style="{StaticResource BotaoRoxo}" FontWeight="Normal" FontStyle="Normal" FontSize="12.5" Height="34" Padding="8,0" Click="MudarPasta" ToolTip="{l:T 'Mudar a pasta', 'Change the folder'}" AutomationProperties.Name="{l:T 'Mudar pasta', 'Change folder'}">
+            <TextBlock x:Name="TxtPasta" TextTrimming="CharacterEllipsis"/>
+          </Button>
+        </Grid>
+        <TextBlock x:Name="TxtStatus" FontWeight="Bold" Foreground="Black" VerticalAlignment="Center" Margin="0,56,0,0" TextTrimming="CharacterEllipsis"/>
+      </Grid>
+      <DockPanel x:Name="PainelCopia" VerticalAlignment="Center" Visibility="Collapsed">
+        <Button x:Name="BtnCancelar" DockPanel.Dock="Right" Style="{StaticResource BotaoEscuro}" Content="{l:T 'CANCELAR', 'CANCEL'}" Margin="14,0,0,0" Click="Cancelar"/>
+        <StackPanel VerticalAlignment="Center">
+          <TextBlock x:Name="TxtCopia" FontWeight="Bold" Foreground="Black" TextTrimming="CharacterEllipsis"/>
+          <ProgressBar x:Name="Barra" Height="12" Margin="0,7,0,0">
+            <ProgressBar.Template>
+              <ControlTemplate TargetType="ProgressBar">
+                <Grid><Border x:Name="PART_Track" CornerRadius="6" Background="#D9D9D9"/><Border x:Name="PART_Indicator" CornerRadius="6" Background="{StaticResource Roxo}" HorizontalAlignment="Left"/></Grid>
+              </ControlTemplate>
+            </ProgressBar.Template>
+          </ProgressBar>
+        </StackPanel>
+      </DockPanel>
+    </Grid>
+
+    <Button x:Name="BtnCopiar" Grid.Row="1" Grid.RowSpan="2" Width="340" Height="78" Margin="0,0,58,14" HorizontalAlignment="Right" VerticalAlignment="Bottom" IsEnabled="False"
+            Tag="{l:T 'COPIAR PARA O PC', 'COPY TO PC'}" Cursor="Hand" FocusVisualStyle="{StaticResource FocoRoxo}" Click="Copiar" AutomationProperties.Name="{l:T 'Copiar para o PC', 'Copy to PC'}">
+      <Button.Template>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="B" CornerRadius="21" BorderBrush="White" BorderThickness="2" Background="{StaticResource Verde}">
+            <Viewbox StretchDirection="DownOnly" Margin="16,0">
+              <TextBlock x:Name="T" Style="{StaticResource Titulo}" Foreground="White" FontSize="32" Text="{TemplateBinding Tag}"/>
+            </Viewbox>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="{StaticResource Roxo}"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="B" Property="Background" Value="#C4C8C5"/><Setter TargetName="T" Property="Foreground" Value="#6B726D"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Button.Template>
+    </Button>
+  </Grid>
+</Window>

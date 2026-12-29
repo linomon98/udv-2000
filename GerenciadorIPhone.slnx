@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/App/App.csproj" />
+    <Project Path="src/Nucleo/Nucleo.csproj" />
+    <Project Path="src/Teste/Teste.csproj" />
+  </Folder>
+  <Folder Name="/udv-espelho/">
+    <Project Path="udv-espelho/app/UDV-Espelho.csproj" />
+    <Project Path="udv-espelho/nucleo/UdvEspelho.Nucleo.csproj" />
+    <Project Path="udv-espelho/teste/Teste.csproj" />
+  </Folder>
+</Solution>
