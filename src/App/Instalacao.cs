@@ -103,8 +103,8 @@ internal sealed class Instalacao(string? raiz = null)
         if (Directory.Exists(PastaEspelho) && !Directory.EnumerateFileSystemEntries(PastaEspelho).Any()) Directory.Delete(PastaEspelho);
         File.Delete(Path.Combine(Pasta, "LICENCAS.txt"));
         File.Delete(Path.Combine(Pasta, "retorno.log")); // de versões antigas
-        // O Windows não deixa um programa aberto se apagar: o cmd espera ele fechar. O rmdir só tira a pasta se ficou vazia.
-        using var _ = Process.Start(new ProcessStartInfo("cmd.exe", $"/d /c \"ping -n 4 127.0.0.1 >nul & del /q \"{Programa}\" & rmdir \"{Pasta}\"\"") { CreateNoWindow = true, WorkingDirectory = Path.GetTempPath() });
+        // O Windows não deixa um programa aberto se apagar: o cmd tenta a cada segundo, por até 15 minutos, até ele fechar. O rmdir só tira a pasta se ficou vazia.
+        using var _ = Process.Start(new ProcessStartInfo("cmd.exe", $"/d /c \"for /l %i in (1,1,900) do @(del /q \"{Programa}\" 2>nul & if exist \"{Programa}\" (ping -n 2 127.0.0.1 >nul) else (rmdir \"{Pasta}\" & exit))\"") { CreateNoWindow = true, WorkingDirectory = Path.GetTempPath() });
     }
 
     public void Abrir() { using var _ = Process.Start(new ProcessStartInfo(Programa) { UseShellExecute = true, WorkingDirectory = Pasta }); }
